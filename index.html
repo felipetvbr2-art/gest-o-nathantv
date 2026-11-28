@@ -449,6 +449,40 @@ body.login-screen #turnstileWidget{margin:16px auto 2px!important;padding-top:12
   border: 1px solid #b00020 !important;
 }
 
+
+/* Cores completas por situação do cliente */
+.client-modern.on-time,
+.dark .client-modern.on-time {
+  border: 3px solid #087a45 !important;
+  box-shadow: 0 0 0 1px #087a45, 0 0 14px #087a4544 !important;
+}
+.client-modern.on-time:before,
+.dark .client-modern.on-time:before {
+  background: #087a45 !important;
+  width: 7px !important;
+}
+.client-modern .client-status.on-time,
+.dark .client-modern .client-status.on-time {
+  background: #087a45 !important;
+  color: #ffffff !important;
+  border: 1px solid #087a45 !important;
+}
+.client-modern.soon,
+.dark .client-modern.soon {
+  border: 3px solid #b77900 !important;
+  box-shadow: 0 0 0 1px #b77900, 0 0 14px #b7790044 !important;
+}
+.client-modern.soon:before,
+.dark .client-modern.soon:before {
+  background: #b77900 !important;
+  width: 7px !important;
+}
+.client-modern .client-status.soon,
+.dark .client-modern .client-status.soon {
+  background: #b77900 !important;
+  color: #ffffff !important;
+  border: 1px solid #b77900 !important;
+}
 </style>
 </head>
 <body>
