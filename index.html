@@ -429,6 +429,27 @@ body.login-screen #turnstileWidget{margin:16px auto 2px!important;padding-top:12
 @media(max-width:380px){body.login-screen #auth{width:66vw!important;padding:15px 13px 12px!important}}
 
 </style>
+<style>
+
+/* Destaque definitivo para clientes atrasados */
+.client-modern.late,
+.dark .client-modern.late {
+  border: 3px solid #b00020 !important;
+  box-shadow: 0 0 0 1px #b00020, 0 0 14px #b0002044 !important;
+}
+.client-modern.late:before,
+.dark .client-modern.late:before {
+  background: #b00020 !important;
+  width: 7px !important;
+}
+.client-modern .client-status.late,
+.dark .client-modern .client-status.late {
+  background: #b00020 !important;
+  color: #ffffff !important;
+  border: 1px solid #b00020 !important;
+}
+
+</style>
 </head>
 <body>
 <div id="appLoading" class="app-loading" role="status"><img class="loading-logo" src="./icons/app-logo.svg" alt="Gestão Nathan TV"><div class="loading-spinner"></div><strong>Gestão Nathan TV</strong><span>Preparando seu aplicativo...</span></div>
