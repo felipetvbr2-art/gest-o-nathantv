@@ -403,13 +403,26 @@ body.login-screen #auth input{min-height:40px;padding:8px 10px;font-size:12px;bo
 body.login-screen #auth .btn{min-height:39px;font-size:12px;border-radius:10px}
 body.login-screen #auth .auth-forgot{font-size:11px;padding:10px 6px 8px}
 @media(max-width:380px){body.login-screen #auth{width:min(76vw,315px)!important}}
+
+/* Login inspirado na referência enviada */
+body.login-screen #auth{width:min(92vw,640px)!important;max-width:640px!important;padding:28px 26px 24px!important;border-radius:24px!important;background:rgba(12,12,18,.91)!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:0 18px 55px rgba(0,0,0,.42)!important}
+body.login-screen #auth .auth-brand{display:block;text-align:center;margin:0 0 8px!important}
+body.login-screen #auth .auth-brand img{display:none!important}
+body.login-screen #auth h1{font-size:clamp(27px,6vw,40px)!important;letter-spacing:-.7px!important;color:#fff!important}
+body.login-screen #auth>p{text-align:center;font-size:clamp(14px,3.6vw,18px)!important;color:#e5e5eb!important;margin:12px 0 22px!important}
+body.login-screen #auth label{display:block;font-size:14px!important;color:#f1f1f5!important;margin:14px 0 7px!important}
+body.login-screen #auth input{width:100%;min-height:58px!important;box-sizing:border-box;padding:14px 16px!important;font-size:16px!important;border-radius:14px!important;background:rgba(10,10,16,.75)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important}
+body.login-screen #auth .btn{min-height:54px!important;font-size:16px!important;border-radius:14px!important}
+body.login-screen #auth .auth-forgot{font-size:13px!important}
+@media(max-width:380px){body.login-screen #auth{width:94vw!important;padding:23px 18px 20px!important}}
+
 </style>
 </head>
 <body>
 <div id="appLoading" class="app-loading" role="status"><img class="loading-logo" src="./icons/app-logo.svg" alt="Gestão Nathan TV"><div class="loading-spinner"></div><strong>Gestão Nathan TV</strong><span>Preparando seu aplicativo...</span></div>
 <section id="auth" class="auth card hidden">
-<div class="auth-brand"><img src="./icons/app-logo.svg" alt="Ícone Gestão de Clientes"><h1>Gestão de Clientes</h1></div><p>Entre na sua conta ou crie uma conta gratuita para começar.</p>
-<div id="loginFields" style="margin-top:18px"><label>E-mail</label><input id="loginEmail" type="email" autocomplete="username" placeholder="seuemail@gmail.com"><label>Senha</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha"><button class="btn" style="width:100%;margin-top:14px" id="loginBtn">Entrar</button><button type="button" class="auth-forgot" id="forgotPasswordBtn">Esqueci minha senha</button></div>
+<div class="auth-brand"><img src="./icons/app-logo.svg" alt="Ícone Gestão de Clientes"><h1>Bem-vindo</h1></div><p>Acesse sua conta para continuar</p>
+<div id="loginFields" style="margin-top:18px"><label>Usuário</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Seu usuário ou e-mail"><label>Senha</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha"><button class="btn" style="width:100%;margin-top:14px" id="loginBtn">Entrar</button><button type="button" class="auth-forgot" id="forgotPasswordBtn">Esqueci minha senha</button></div>
 <button class="btn secondary" style="width:100%;margin-top:10px" id="showCreateBtn">Criar conta</button>
 <div id="createAccountOptions" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
 <p style="margin-bottom:10px">Crie sua conta gratuita com e-mail e senha.</p>
