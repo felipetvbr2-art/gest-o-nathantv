@@ -496,6 +496,39 @@ body.login-screen #turnstileWidget{margin:16px auto 2px!important;padding-top:12
   color: #ffffff !important;
   border: 1px solid #b77900 !important;
 }
+
+/* Página inicial: painel moderno e compacto */
+.dashboard-home{display:flex;flex-direction:column;gap:14px}
+.dashboard-intro{padding:5px 3px 1px}
+.dashboard-eyebrow{display:block;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1.5px;margin-bottom:5px}
+.dashboard-intro h2{font-size:23px;letter-spacing:-.5px;margin:0 0 4px}
+.dashboard-intro p{margin:0;color:var(--muted);font-size:13px}
+.dashboard-hero{position:relative;overflow:hidden;padding:20px;border:1px solid #d6aa4555;border-radius:20px;background:radial-gradient(ellipse at 100% 0%,#d6aa4528 0%,transparent 52%),linear-gradient(145deg,#211d14,#121212 72%);box-shadow:0 10px 28px #0003}
+.dashboard-hero:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #d6aa4520;border-radius:50%;right:-60px;bottom:-90px;pointer-events:none}
+.dashboard-hero-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#d8b65e;font-size:10px;font-weight:900;letter-spacing:1.2px}
+.dashboard-period{padding:5px 9px;border:1px solid #d6aa4540;border-radius:999px;color:#d6c28d;font-size:10px;letter-spacing:0;font-weight:700}
+.dashboard-balance{display:block;margin:13px 0 18px;color:#f8e5b0;font-size:clamp(30px,8vw,39px);line-height:1.05;letter-spacing:-1px;font-weight:850}
+.dashboard-hero-footer{display:flex;gap:28px;padding-top:13px;border-top:1px solid #ffffff18}
+.dashboard-hero-footer span{display:flex;flex-direction:column;gap:4px}
+.dashboard-hero-footer small{color:#aaa394;font-size:11px}
+.dashboard-hero-footer b{color:#fff;font-size:14px}
+.dashboard-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dashboard-stat{display:flex;align-items:center;gap:10px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:var(--shadow)}
+.dashboard-stat-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#d6aa4520;color:var(--gold);font-size:20px}
+.dashboard-stat div{min-width:0}
+.dashboard-stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}
+.dashboard-stat strong{display:block;font-size:17px;line-height:1.1;overflow-wrap:anywhere}
+.dashboard-due-card{margin:0!important;padding:16px}
+.dashboard-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.dashboard-section-heading h2{margin:0;font-size:17px}
+.dashboard-section-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#d6aa4518;color:var(--gold);font-size:18px}
+.dashboard-due-card #dueSummary p{margin:9px 0}
+.dashboard-due-card #dueSummary>p:last-child{margin-bottom:0;line-height:1.45}
+.dashboard-due-card #dueSummary .pill{margin:2px 3px 2px 0}
+.dashboard-trend-card{margin:0!important;padding:16px}
+.dashboard-trend-card .finance-trend-heading h2{font-size:17px}
+.dashboard-hidden-data{display:none!important}
+@media(max-width:390px){.dashboard-home{gap:11px}.dashboard-hero{padding:17px}.dashboard-stat{padding:11px 9px;gap:8px}.dashboard-stat-icon{width:32px;height:32px;flex-basis:32px}.dashboard-stat strong{font-size:15px}.dashboard-hero-footer{gap:20px}}
 </style>
 </head>
 <body>
@@ -522,16 +555,20 @@ body.login-screen #turnstileWidget{margin:16px auto 2px!important;padding-top:12
 <div class="layout"><div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div><nav id="tabs" class="tabs" aria-label="Seções">
 <div class="navlabel">Menu principal</div><button class="active" data-tab="resumo">⌂ &nbsp; Início</button><button data-tab="clientes">♙ &nbsp; Clientes</button><button data-tab="pagamentos">▤ &nbsp; Financeiro</button><button data-tab="vencimentos">◷ &nbsp; Vencimentos</button><div class="navlabel">Conta e segurança</div><button data-tab="meuPlano">★ &nbsp; Meu plano</button><button data-tab="minhaPix">▣ &nbsp; Minha chave Pix</button><button data-tab="backup">⛨ &nbsp; Backup e segurança</button><button id="navLogout">↪ &nbsp; Sair</button>
 </nav><div class="content">
-<section id="tab-resumo">
-<div class="grid">
-<div class="metric"><small>Clientes ativos</small><strong id="mClients">0</strong></div>
-<div class="metric"><small>Previsto no mês</small><strong id="mExpected">R$ 0,00</strong></div>
-<div class="metric"><small>Recebido no mês</small><strong id="mReceived">R$ 0,00</strong></div>
-<div class="metric"><small>Em aberto / vencido</small><strong id="mPending">R$ 0,00</strong></div>
+<section id="tab-resumo" class="dashboard-home">
+<div class="dashboard-intro"><span class="dashboard-eyebrow">SEU PAINEL</span><h2>Visão geral</h2><p>Acompanhe o desempenho do seu negócio.</p></div>
+<div class="dashboard-hero">
+ <div class="dashboard-hero-heading"><span>RESULTADO DO MÊS</span><span class="dashboard-period">Este mês</span></div>
+ <strong class="dashboard-balance" id="mProfit">R$ 0,00</strong>
+ <div class="dashboard-hero-footer"><span><small>Recebido</small><b id="mReceived">R$ 0,00</b></span><span><small>Custos</small><b id="mCostsValue">R$ 0,00</b></span></div>
 </div>
-<div class="card" style="margin-top:12px"><h2>Vencimentos</h2><div id="dueSummary" class="muted">Nenhum cliente cadastrado.</div></div>
-<div class="card"><h2>Resultado estimado do mês</h2><div class="grid"><div class="metric"><small>Recebido</small><strong id="mProfitIn">R$ 0,00</strong></div><div class="metric"><small>Custos registrados</small><strong id="mCostsValue">R$ 0,00</strong></div><div class="metric"><small>Saldo estimado</small><strong id="mProfit">R$ 0,00</strong></div></div><p class="muted">Cálculo simples: pagamentos recebidos no mês menos despesas registradas no mês.</p></div>
-<div class="card finance-trend-card"><div class="finance-trend-heading"><div><span class="finance-kicker">ACOMPANHAMENTO</span><h2>Evolução financeira</h2><p class="muted">Recebimentos e custos dos últimos 6 meses.</p></div><span class="finance-trend-icon" aria-hidden="true">↗</span></div><div class="finance-legend"><span><i class="legend-dot received"></i>Recebido</span><span><i class="legend-dot spent"></i>Custos</span></div><div id="financialTrendChart" class="finance-chart" role="img" aria-label="Gráfico de recebimentos e custos dos últimos seis meses"></div><div class="finance-chart-foot" id="financialTrendSummary"></div></div>
+<div class="dashboard-stats">
+ <div class="dashboard-stat"><span class="dashboard-stat-icon">♙</span><div><small>Clientes ativos</small><strong id="mClients">0</strong></div></div>
+ <div class="dashboard-stat"><span class="dashboard-stat-icon">◷</span><div><small>Em aberto</small><strong id="mPending">R$ 0,00</strong></div></div>
+</div>
+<div class="card dashboard-due-card"><div class="dashboard-section-heading"><div><span class="dashboard-eyebrow">ATENÇÃO</span><h2>Vencimentos</h2></div><span class="dashboard-section-icon">⌄</span></div><div id="dueSummary" class="muted">Nenhum cliente cadastrado.</div></div>
+<div class="card finance-trend-card dashboard-trend-card"><div class="finance-trend-heading"><div><span class="finance-kicker">ACOMPANHAMENTO</span><h2>Evolução financeira</h2><p class="muted">Recebimentos e custos dos últimos 6 meses.</p></div><span class="finance-trend-icon" aria-hidden="true">↗</span></div><div class="finance-legend"><span><i class="legend-dot received"></i>Recebido</span><span><i class="legend-dot spent"></i>Custos</span></div><div id="financialTrendChart" class="finance-chart" role="img" aria-label="Gráfico de recebimentos e custos dos últimos seis meses"></div><div class="finance-chart-foot" id="financialTrendSummary"></div></div>
+<div class="dashboard-hidden-data" aria-hidden="true"><span id="mExpected">R$ 0,00</span><span id="mProfitIn">R$ 0,00</span></div>
 </section>
 <section id="tab-clientes" class="hidden">
 <div class="card hidden" id="clientFormPanel"><div class="client-form-card"><div class="itemtop"><div class="client-form-heading"><span class="client-form-eyebrow">GESTÃO DE CLIENTES</span><h2 id="clientFormTitle">Cadastrar cliente</h2><p>Preencha os dados do cliente e as informações financeiras.</p></div><button class="headbtn" type="button" id="closeClientX" aria-label="Fechar">×</button></div><form id="clientForm">
