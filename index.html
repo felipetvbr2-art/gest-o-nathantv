@@ -1059,21 +1059,8 @@ function openProfileMenu(){
   })
  );
  const footer=document.createElement('div');footer.className='profile-menu-footer';
- const logoutButton=document.createElement('button');logoutButton.type='button';logoutButton.className='profile-menu-logout';
- const logoutIcon=document.createElement('span');logoutIcon.className='profile-menu-logout-icon';logoutIcon.textContent='↪';
- const logoutCopy=document.createElement('span');logoutCopy.className='profile-menu-logout-copy';
- const logoutTitle=document.createElement('strong');logoutTitle.textContent='Sair da conta';
- const logoutDetail=document.createElement('small');logoutDetail.textContent='Encerrar sua sessão neste dispositivo';
- logoutCopy.append(logoutTitle,logoutDetail);logoutButton.append(logoutIcon,logoutCopy);
- logoutButton.onclick=async()=>{
-  const confirmed=await showAppDialog('Deseja realmente sair da sua conta? Seus dados sincronizados continuarão salvos. Você precisará entrar novamente para acessar o aplicativo.',{title:'Sair da conta',confirm:true,okText:'Sair',cancelText:'Continuar conectado'});
-  if(!confirmed)return;
-  closeProfileMenu(backdrop);
-  if(unsubscribeCloud){unsubscribeCloud();unsubscribeCloud=null}
-  await signOut(auth);
- };
  const closeButton=document.createElement('button');closeButton.type='button';closeButton.className='profile-menu-done';closeButton.textContent='Voltar ao aplicativo';closeButton.onclick=()=>closeProfileMenu(backdrop);
- footer.append(logoutButton,closeButton);
+ footer.append(closeButton);
  panel.append(head,identity,intro,actions,footer);backdrop.append(panel);
  backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeProfileMenu(backdrop)});
  document.addEventListener('keydown',function escProfile(event){if(event.key==='Escape'&&backdrop.isConnected){closeProfileMenu(backdrop);document.removeEventListener('keydown',escProfile)}});
