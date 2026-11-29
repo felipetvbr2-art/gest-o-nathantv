@@ -546,6 +546,30 @@ body.login-screen #turnstileWidget{margin:16px auto 2px!important;padding-top:12
 .dashboard-due-status.pending{background:#d6aa4528;color:#e2bd62}
 .dashboard-due-status.late{background:#b91c3b30;color:#ff7387}
 .dashboard-due-status.upcoming{background:#258b6330;color:#59d6a4}
+
+/* Central de notificações */
+header .notification-center-btn{position:relative;min-width:42px;justify-content:center;font-size:19px}
+.notification-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border:2px solid var(--bg);border-radius:999px;background:#c83b50;color:#fff;font-size:10px;font-weight:900;line-height:1}
+.notification-count.hidden{display:none}
+.notification-center-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:16px;background:#000b;backdrop-filter:blur(7px)}
+.notification-center-panel{width:min(100%,520px);max-height:min(82vh,760px);overflow:auto;padding:20px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0009}
+.notification-center-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}
+.notification-center-head h2{margin:0;font-size:21px}
+.notification-center-close{width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font-size:22px}
+.notification-center-subtitle{margin:0 0 16px;color:var(--muted);font-size:13px}
+.notification-center-group{margin-top:15px}
+.notification-center-group h3{margin:0 0 8px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.notification-center-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin:7px 0;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.notification-center-item strong{display:block;font-size:14px}
+.notification-center-item small{display:block;margin-top:4px;color:var(--muted);font-size:11px}
+.notification-center-tag{flex:0 0 auto;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:850}
+.notification-center-tag.late{background:#b91c3b30;color:#ff788a}
+.notification-center-tag.today{background:#d6aa4528;color:#e4c16b}
+.notification-center-tag.tomorrow{background:#258b6330;color:#62d9aa}
+.notification-center-empty{padding:22px 12px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}
+.notification-center-footer{display:flex;gap:9px;margin-top:18px}
+.notification-center-footer button{flex:1;min-height:43px;border-radius:12px}
+@media(max-width:420px){header .notification-center-btn{min-width:36px;padding:6px}.notification-center-panel{padding:16px}}
 </style>
 </head>
 <body>
@@ -567,7 +591,7 @@ body.login-screen #turnstileWidget{margin:16px auto 2px!important;padding-top:12
 <div id="authMsg" class="muted" style="margin-top:12px" role="status"></div>
 </section>
 <div id="app" class="hidden">
-<header><button class="headbtn hamb" id="menuToggle" aria-label="Abrir menu">☰</button><div class="headcopy"><h1>📺 Gestão de Clientes</h1><p id="syncStatus" style="margin-top:5px;color:#16845b">● Conectando...</p></div><button class="headbtn" id="profileBtn" aria-label="Editar apelido" style="display:flex;align-items:center;gap:6px"><span id="profileAvatar" style="width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:#d6aa45;color:#172235;font-weight:800">U</span><span id="profileNickname" style="max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">Perfil</span></button><button class="headbtn" id="themeToggle" aria-label="Alternar tema">🌙</button></header>
+<header><button class="headbtn hamb" id="menuToggle" aria-label="Abrir menu">☰</button><div class="headcopy"><h1>📺 Gestão de Clientes</h1><p id="syncStatus" style="margin-top:5px;color:#16845b">● Conectando...</p></div><button class="headbtn notification-center-btn" id="notificationCenterBtn" type="button" aria-label="Central de notificações" title="Central de notificações">🔔<span id="notificationCount" class="notification-count hidden">0</span></button><button class="headbtn" id="profileBtn" aria-label="Editar apelido" style="display:flex;align-items:center;gap:6px"><span id="profileAvatar" style="width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:#d6aa45;color:#172235;font-weight:800">U</span><span id="profileNickname" style="max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">Perfil</span></button><button class="headbtn" id="themeToggle" aria-label="Alternar tema">🌙</button></header>
 <main>
 <div class="layout"><div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div><nav id="tabs" class="tabs" aria-label="Seções">
 <div class="navlabel">Menu principal</div><button class="active" data-tab="resumo">⌂ &nbsp; Início</button><button data-tab="clientes">♙ &nbsp; Clientes</button><button data-tab="pagamentos">▤ &nbsp; Financeiro</button><button data-tab="vencimentos">◷ &nbsp; Vencimentos</button><div class="navlabel">Conta e segurança</div><button data-tab="meuPlano">★ &nbsp; Meu plano</button><button data-tab="minhaPix">▣ &nbsp; Minha chave Pix</button><button data-tab="backup">⛨ &nbsp; Backup e segurança</button>
@@ -1226,7 +1250,43 @@ function renderSummary(){const mk=today().slice(0,7);const active=db.clients.len
 const dueDate=c=>c.dueDate||'';const isPaid=c=>paidByClient[c.id]>=Number(c.price||0);const base=new Date(today()+'T00:00:00');const daysUntil=c=>c.dueDate?Math.round((new Date(c.dueDate+'T00:00:00')-base)/86400000):99999;const overdue=db.clients.filter(c=>dueDate(c)&&daysUntil(c)<0&&!isPaid(c)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));const todayDue=db.clients.filter(c=>dueDate(c)&&daysUntil(c)===0);const nextFive=db.clients.filter(c=>dueDate(c)&&daysUntil(c)>=1&&daysUntil(c)<=5&&!isPaid(c)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));$('dueSummary').innerHTML=`<p><span class="pill red">${overdue.length} em atraso</span> &nbsp; <span class="pill amber">${todayDue.length} hoje</span> &nbsp; <span class="pill green">${nextFive.length} próximos 5 dias</span></p>`+(overdue.length?'<div class="dashboard-due-group"><h3>Em atraso</h3>'+overdue.map(c=>`<div class="dashboard-due-person"><div><strong>${esc(c.name)}</strong><small>Vencimento: ${dateBR(dueDate(c))}</small></div><span class="dashboard-due-status late">Atrasado</span></div>`).join('')+'</div>':'')+(todayDue.length?'<div class="dashboard-due-group"><h3>Vencem hoje</h3>'+todayDue.map(c=>`<div class="dashboard-due-person"><div><strong>${esc(c.name)}</strong><small>Vencimento: ${dateBR(dueDate(c))} · ${money(c.price)}</small></div><span class="dashboard-due-status ${isPaid(c)?'paid':'pending'}">${isPaid(c)?'Em dia':'Pendente'}</span></div>`).join('')+'</div>':'')+(nextFive.length?'<div class="dashboard-due-group"><h3>Próximos 5 dias</h3>'+nextFive.map(c=>`<div class="dashboard-due-person"><div><strong>${esc(c.name)}</strong><small>Vencimento: ${dateBR(dueDate(c))}</small></div><span class="dashboard-due-status upcoming">Em breve</span></div>`).join('')+'</div>':'')+(!overdue.length&&!todayDue.length&&!nextFive.length?'<p>Nenhum vencimento em atraso ou nos próximos 5 dias.</p>':'');
 const renderDueGroup=(title,items,pillClass)=>items.length?`<div class="due-group"><div class="itemtop" style="align-items:center;margin:16px 0 6px"><h3>${title}</h3><span class="pill ${pillClass}">${items.length} cliente(s)</span></div>`+items.map(c=>`<div class="item"><div class="itemtop"><div><strong>${esc(c.name)}</strong> <span class="pill ${isPaid(c)?'green':'amber'}">${isPaid(c)?'Em dia':'Pendente'}</span><div class="muted">Vencimento: ${dateBR(c.dueDate)}</div><div class="muted">Mensalidade: ${money(c.price)}</div></div></div><div class="btnrow"><button class="btn" onclick="renewClient('${c.id}')">Renovar</button><button class="btn secondary whatsapp-btn" onclick="openWhatsAppModal('${c.id}')"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5A15.4 15.4 0 0 0 2.7 23.7L.6 31.4l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.2c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.7zm7-9.5c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.2.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg> WhatsApp</button><button class="btn secondary" onclick="toggleClientHistory('${c.id}')">▤ Histórico</button></div></div>`).join('')+'</div>':'';
 if($('dueList'))$('dueList').innerHTML=renderDueGroup('Em atraso',overdue,'red')+renderDueGroup('Vencem hoje',todayDue,'amber')+renderDueGroup('Próximos 5 dias',nextFive,'green')+(!overdue.length&&!todayDue.length&&!nextFive.length?'<p class="muted">Nenhum vencimento em atraso ou nos próximos 5 dias.</p>':'');
+renderNotificationBell();
 }
+
+function getDueNotificationGroups(){
+ const month=today().slice(0,7),paid={};
+ db.payments.filter(p=>monthKey(p.date)===month).forEach(p=>paid[p.clientId]=(paid[p.clientId]||0)+Number(p.amount||0));
+ const base=new Date(today()+'T00:00:00');
+ const delta=client=>client.dueDate?Math.round((new Date(client.dueDate+'T00:00:00')-base)/86400000):99999;
+ const unpaid=client=>(paid[client.id]||0)<Number(client.price||0);
+ return {
+  overdue:db.clients.filter(client=>client.dueDate&&delta(client)<0&&unpaid(client)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)),
+  today:db.clients.filter(client=>client.dueDate&&delta(client)===0&&unpaid(client)),
+  tomorrow:db.clients.filter(client=>client.dueDate&&delta(client)===1&&unpaid(client))
+ };
+}
+function renderNotificationBell(){
+ const badge=$('notificationCount');if(!badge)return;
+ const groups=getDueNotificationGroups(),count=groups.overdue.length+groups.today.length+groups.tomorrow.length;
+ badge.textContent=count>99?'99+':String(count);badge.classList.toggle('hidden',count===0);
+ $('notificationCenterBtn')?.setAttribute('aria-label',count?'Central de notificações, '+count+' avisos pendentes':'Central de notificações, nenhum aviso pendente');
+}
+function openNotificationCenter(){
+ const groups=getDueNotificationGroups(),total=groups.overdue.length+groups.today.length+groups.tomorrow.length;
+ const backdrop=document.createElement('div');backdrop.className='notification-center-backdrop';backdrop.setAttribute('role','dialog');backdrop.setAttribute('aria-modal','true');backdrop.setAttribute('aria-label','Central de notificações');
+ const panel=document.createElement('div');panel.className='notification-center-panel';
+ const list=(title,items,kind,label)=>items.length?'<section class="notification-center-group"><h3>'+title+' · '+items.length+'</h3>'+items.map(client=>'<div class="notification-center-item"><div><strong>'+esc(client.name)+'</strong><small>Vencimento: '+dateBR(client.dueDate)+' · '+money(client.price)+'</small></div><span class="notification-center-tag '+kind+'">'+label+'</span></div>').join('')+'</section>':'';
+ panel.innerHTML='<div class="notification-center-head"><h2>🔔 Notificações</h2><button type="button" class="notification-center-close" aria-label="Fechar">×</button></div><p class="notification-center-subtitle">Avisos de cobrança com base nos vencimentos dos seus clientes.</p>'+(total?list('Em atraso',groups.overdue,'late','Atrasado')+list('Vencem hoje',groups.today,'today','Hoje')+list('Vencem amanhã',groups.tomorrow,'tomorrow','Amanhã'):'<div class="notification-center-empty">Tudo em dia! Não há cobranças pendentes para hoje, amanhã ou em atraso.</div>')+'<div class="notification-center-footer"><button type="button" class="btn secondary notification-center-close-action">Fechar</button><button type="button" class="btn notification-center-go">Ver vencimentos</button></div>';
+ const close=()=>{backdrop.remove();document.removeEventListener('keydown',onKey)};
+ const onKey=event=>{if(event.key==='Escape')close()};
+ panel.querySelector('.notification-center-close').onclick=close;
+ panel.querySelector('.notification-center-close-action').onclick=close;
+ panel.querySelector('.notification-center-go').onclick=()=>{close();document.querySelector('[data-tab="vencimentos"]')?.click()};
+ backdrop.addEventListener('click',event=>{if(event.target===backdrop)close()});
+ backdrop.append(panel);document.body.append(backdrop);document.addEventListener('keydown',onKey);
+ panel.querySelector('.notification-center-close').focus();
+}
+$('notificationCenterBtn')?.addEventListener('click',openNotificationCenter);
 function dateBR(s){if(!s)return '—';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
 function addMonth(dateStr){const [y,m,d]=dateStr.split('-').map(Number);const nextMonth=m===12?1:m+1;const nextYear=m===12?y+1:y;const last=new Date(nextYear,nextMonth,0).getDate();return `${nextYear}-${String(nextMonth).padStart(2,'0')}-${String(Math.min(d,last)).padStart(2,'0')}`}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
