@@ -566,6 +566,7 @@ header .notification-center-btn{position:relative;min-width:42px;justify-content
 .notification-center-tag.late{background:#b91c3b30;color:#ff788a}
 .notification-center-tag.today{background:#d6aa4528;color:#e4c16b}
 .notification-center-tag.tomorrow{background:#258b6330;color:#62d9aa}
+.notification-center-tag.paid{background:#16845b30;color:#54d6a0}
 .notification-center-empty{padding:22px 12px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}
 .notification-center-footer{display:flex;gap:9px;margin-top:18px}
 .notification-center-footer button{flex:1;min-height:43px;border-radius:12px}
@@ -1261,7 +1262,7 @@ function getDueNotificationGroups(){
  const unpaid=client=>(paid[client.id]||0)<Number(client.price||0);
  return {
   overdue:db.clients.filter(client=>client.dueDate&&delta(client)<0&&unpaid(client)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)),
-  today:db.clients.filter(client=>client.dueDate&&delta(client)===0&&unpaid(client)),
+  today:db.clients.filter(client=>client.dueDate&&delta(client)===0),
   tomorrow:db.clients.filter(client=>client.dueDate&&delta(client)===1&&unpaid(client))
  };
 }
@@ -1275,7 +1276,8 @@ function openNotificationCenter(){
  const groups=getDueNotificationGroups(),total=groups.overdue.length+groups.today.length+groups.tomorrow.length;
  const backdrop=document.createElement('div');backdrop.className='notification-center-backdrop';backdrop.setAttribute('role','dialog');backdrop.setAttribute('aria-modal','true');backdrop.setAttribute('aria-label','Central de notificações');
  const panel=document.createElement('div');panel.className='notification-center-panel';
- const list=(title,items,kind,label)=>items.length?'<section class="notification-center-group"><h3>'+title+' · '+items.length+'</h3>'+items.map(client=>'<div class="notification-center-item"><div><strong>'+esc(client.name)+'</strong><small>Vencimento: '+dateBR(client.dueDate)+' · '+money(client.price)+'</small></div><span class="notification-center-tag '+kind+'">'+label+'</span></div>').join('')+'</section>':'';
+ function getClientPaidStatus(client){const month=today().slice(0,7);const paid=db.payments.filter(payment=>monthKey(payment.date)===month&&payment.clientId===client.id).reduce((sum,payment)=>sum+Number(payment.amount||0),0);return paid>=Number(client.price||0)}
+const list=(title,items,kind,label)=>items.length?'<section class="notification-center-group"><h3>'+title+' · '+items.length+'</h3>'+items.map(client=>{const paid=kind==='today'&&getClientPaidStatus(client);const tag=paid?'paid':kind;const status=paid?'Em dia':(kind==='today'?'Pendente':label);return '<div class="notification-center-item"><div><strong>'+esc(client.name)+'</strong><small>Vencimento: '+dateBR(client.dueDate)+' · '+money(client.price)+'</small></div><span class="notification-center-tag '+tag+'">'+status+'</span></div>'}).join('')+'</section>':'';
  panel.innerHTML='<div class="notification-center-head"><h2>🔔 Notificações</h2><button type="button" class="notification-center-close" aria-label="Fechar">×</button></div><p class="notification-center-subtitle">Avisos de cobrança com base nos vencimentos dos seus clientes.</p>'+(total?list('Em atraso',groups.overdue,'late','Atrasado')+list('Vencem hoje',groups.today,'today','Hoje')+list('Vencem amanhã',groups.tomorrow,'tomorrow','Amanhã'):'<div class="notification-center-empty">Tudo em dia! Não há cobranças pendentes para hoje, amanhã ou em atraso.</div>')+'<div class="notification-center-footer"><button type="button" class="btn secondary notification-center-close-action">Fechar</button><button type="button" class="btn notification-center-go">Ver vencimentos</button></div>';
  const close=()=>{backdrop.remove();document.removeEventListener('keydown',onKey)};
  const onKey=event=>{if(event.key==='Escape')close()};
