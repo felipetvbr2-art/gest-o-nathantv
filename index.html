@@ -570,7 +570,7 @@ body.login-screen #turnstileWidget{margin:16px auto 2px!important;padding-top:12
 <header><button class="headbtn hamb" id="menuToggle" aria-label="Abrir menu">☰</button><div class="headcopy"><h1>📺 Gestão de Clientes</h1><p id="syncStatus" style="margin-top:5px;color:#16845b">● Conectando...</p></div><button class="headbtn" id="profileBtn" aria-label="Editar apelido" style="display:flex;align-items:center;gap:6px"><span id="profileAvatar" style="width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:#d6aa45;color:#172235;font-weight:800">U</span><span id="profileNickname" style="max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">Perfil</span></button><button class="headbtn" id="themeToggle" aria-label="Alternar tema">🌙</button></header>
 <main>
 <div class="layout"><div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div><nav id="tabs" class="tabs" aria-label="Seções">
-<div class="navlabel">Menu principal</div><button class="active" data-tab="resumo">⌂ &nbsp; Início</button><button data-tab="clientes">♙ &nbsp; Clientes</button><button data-tab="pagamentos">▤ &nbsp; Financeiro</button><button data-tab="vencimentos">◷ &nbsp; Vencimentos</button><div class="navlabel">Conta e segurança</div><button data-tab="meuPlano">★ &nbsp; Meu plano</button><button data-tab="minhaPix">▣ &nbsp; Minha chave Pix</button><button data-tab="backup">⛨ &nbsp; Backup e segurança</button><button id="navLogout">↪ &nbsp; Sair</button>
+<div class="navlabel">Menu principal</div><button class="active" data-tab="resumo">⌂ &nbsp; Início</button><button data-tab="clientes">♙ &nbsp; Clientes</button><button data-tab="pagamentos">▤ &nbsp; Financeiro</button><button data-tab="vencimentos">◷ &nbsp; Vencimentos</button><div class="navlabel">Conta e segurança</div><button data-tab="meuPlano">★ &nbsp; Meu plano</button><button data-tab="minhaPix">▣ &nbsp; Minha chave Pix</button><button data-tab="backup">⛨ &nbsp; Backup e segurança</button>
 </nav><div class="content">
 <section id="tab-resumo" class="dashboard-home">
 <div class="dashboard-intro"><span class="dashboard-eyebrow">SEU PAINEL</span><h2>Visão geral</h2><p>Acompanhe o desempenho do seu negócio.</p></div>
@@ -1203,7 +1203,7 @@ $('syncRulesDiagnosticBtn').onclick=async()=>{
 };
 $('premiumInfoBtn').onclick=()=>showAppDialog('O Premium mensal custa R$ 9,90. A assinatura pela Google Play ainda está em preparação; nenhuma cobrança será feita por este botão.',{title:'Assinatura Premium em preparação',okText:'Entendi'});
 $('bottomNewClient').onclick=()=>{document.querySelector('[data-tab="clientes"]').click();closeClientForm();openClientForm('Cadastrar cliente')};
-$('navLogout').onclick=()=>$('lockBtn').click();
+
 $('themeToggle').addEventListener('click',()=>{const dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);$('themeToggle').textContent=dark?'☀️':'🌙';if(currentUser){try{localStorage.setItem('nathan-theme-'+currentUser.uid,dark?'dark':'light')}catch(e){}}});
 function loadTheme(){let dark=false;try{dark=!!currentUser&&localStorage.getItem('nathan-theme-'+currentUser.uid)==='dark'}catch(e){}document.body.classList.toggle('dark',dark);$('themeToggle').textContent=dark?'☀️':'🌙'}
 function renderAll(){renderSummary();renderFinancialChart();renderClients();renderPayments();renderCosts();renderPlan()}
