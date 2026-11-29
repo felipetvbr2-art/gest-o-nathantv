@@ -225,6 +225,19 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .profile-menu-arrow{font-size:25px;color:var(--gold);line-height:1}
 .profile-menu-footer{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .profile-menu-done{width:100%;padding:12px;border:1px solid var(--gold);border-radius:13px;background:var(--gold);color:#1b160b;font-weight:850}
+.profile-menu-panel{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 94%,var(--gold) 6%),var(--card));border-color:color-mix(in srgb,var(--gold) 45%,var(--line));}
+.profile-menu-head{margin-bottom:4px}
+.profile-menu-identity{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 13%,var(--bg)),var(--bg));border-color:color-mix(in srgb,var(--gold) 25%,var(--line));}
+.profile-menu-action{min-height:68px;border-radius:17px;background:color-mix(in srgb,var(--bg) 88%,var(--card));}
+.profile-menu-action:hover{border-color:color-mix(in srgb,var(--gold) 65%,var(--line));background:color-mix(in srgb,var(--gold) 7%,var(--bg));}
+.profile-menu-footer{display:grid;gap:10px}
+.profile-menu-logout{width:100%;display:flex;align-items:center;gap:12px;padding:13px;border:1px solid color-mix(in srgb,#e05252 45%,var(--line));border-radius:16px;background:color-mix(in srgb,#e05252 9%,var(--bg));color:var(--ink);text-align:left}
+.profile-menu-logout:active{transform:scale(.985);background:color-mix(in srgb,#e05252 16%,var(--bg))}
+.profile-menu-logout-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#e0525220;color:#e05252;font-size:25px;font-weight:800}
+.profile-menu-logout-copy{display:flex;flex-direction:column;gap:3px}
+.profile-menu-logout-copy strong{font-size:14px;color:#e05252}
+.profile-menu-logout-copy small{font-size:11px;color:var(--muted)}
+.profile-menu-done{padding:13px;border-radius:15px}
 @keyframes profileFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes profileRise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:420px){.profile-menu-backdrop{padding:12px}.profile-menu-panel{padding:18px;border-radius:22px}.profile-menu-identity{padding:13px}.profile-menu-avatar{width:58px;height:58px;flex-basis:58px}}
@@ -993,7 +1006,21 @@ function openProfileMenu(){
   })
  );
  const footer=document.createElement('div');footer.className='profile-menu-footer';
- const closeButton=document.createElement('button');closeButton.type='button';closeButton.className='profile-menu-done';closeButton.textContent='Fechar';closeButton.onclick=()=>closeProfileMenu(backdrop);footer.append(closeButton);
+ const logoutButton=document.createElement('button');logoutButton.type='button';logoutButton.className='profile-menu-logout';
+ const logoutIcon=document.createElement('span');logoutIcon.className='profile-menu-logout-icon';logoutIcon.textContent='↪';
+ const logoutCopy=document.createElement('span');logoutCopy.className='profile-menu-logout-copy';
+ const logoutTitle=document.createElement('strong');logoutTitle.textContent='Sair da conta';
+ const logoutDetail=document.createElement('small');logoutDetail.textContent='Encerrar sua sessão neste dispositivo';
+ logoutCopy.append(logoutTitle,logoutDetail);logoutButton.append(logoutIcon,logoutCopy);
+ logoutButton.onclick=async()=>{
+  const confirmed=await showAppDialog('Deseja realmente sair da sua conta? Seus dados sincronizados continuarão salvos. Você precisará entrar novamente para acessar o aplicativo.',{title:'Sair da conta',confirm:true,okText:'Sair',cancelText:'Continuar conectado'});
+  if(!confirmed)return;
+  closeProfileMenu(backdrop);
+  if(unsubscribeCloud){unsubscribeCloud();unsubscribeCloud=null}
+  await signOut(auth);
+ };
+ const closeButton=document.createElement('button');closeButton.type='button';closeButton.className='profile-menu-done';closeButton.textContent='Voltar ao aplicativo';closeButton.onclick=()=>closeProfileMenu(backdrop);
+ footer.append(logoutButton,closeButton);
  panel.append(head,identity,intro,actions,footer);backdrop.append(panel);
  backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeProfileMenu(backdrop)});
  document.addEventListener('keydown',function escProfile(event){if(event.key==='Escape'&&backdrop.isConnected){closeProfileMenu(backdrop);document.removeEventListener('keydown',escProfile)}});
