@@ -823,8 +823,10 @@ async function prepareFinancialChanges(batch){
     });
     const stale=[...existing.entries()].filter(([id])=>!ids.has(id));
     operationCount+=prepared.length+stale.length;
-    for(const item of prepared)batch.set(doc(target,item.id),item.data);
-    for(const [,ref] of stale)batch.delete(ref);
+    if(batch){
+      for(const item of prepared)batch.set(doc(target,item.id),item.data);
+      for(const [,ref] of stale)batch.delete(ref);
+    }
     checks.push({target,prepared,expectedIds:ids,name:group.name,stale:stale.map(([id,ref])=>({id,ref}))});
   }
   return {checks,operationCount};
