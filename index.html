@@ -861,13 +861,22 @@ async function persist(){
     const financialPlan=await prepareFinancialChanges(null);
     const operations=1+db.clients.length+stale.length+financialPlan.operationCount;
     if(operations>450)throw new Error('A sincronização excede o limite seguro de operações. Nenhuma alteração foi enviada.');
-    const principalData={clients:db.clients,payments:db.payments,costs:db.costs,updatedAt:serverTimestamp()};
+    syncStage='leitura do documento principal';
+    const principalSnapshot=await getDoc(cloudRef);
+    const previousPrincipal=principalSnapshot.exists()?principalSnapshot.data():{};
+    const principalData={
+      clients:db.clients,
+      payments:db.payments,
+      costs:db.costs,
+      createdAt:previousPrincipal.createdAt||serverTimestamp(),
+      updatedAt:serverTimestamp()
+    };
     const batch=writeBatch(store);
     for(const group of financialPlan.checks){
       for(const item of group.prepared)batch.set(doc(group.target,item.id),item.data);
       for(const item of group.stale)batch.delete(item.ref);
     }
-    batch.set(cloudRef,principalData,{merge:true});
+    batch.set(cloudRef,principalData);
     for(const client of db.clients)batch.set(doc(target,client.id),client);
     for(const item of stale)batch.delete(item.ref);
     setStatus('Enviando clientes e financeiro em uma única operação...');
@@ -889,7 +898,7 @@ async function persist(){
         }
       }
       syncStage='gravação individual do documento principal';
-      await setDoc(cloudRef,principalData,{merge:true});
+      await setDoc(cloudRef,principalData);
       for(const item of stale){
         syncStage='remoção de cliente antigo — '+item.id;
         const cleanup=writeBatch(store);cleanup.delete(item.ref);await cleanup.commit();
