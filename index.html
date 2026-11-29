@@ -571,6 +571,26 @@ header .notification-center-btn{position:relative;min-width:42px;justify-content
 .notification-center-footer{display:flex;gap:9px;margin-top:18px}
 .notification-center-footer button{flex:1;min-height:43px;border-radius:12px}
 @media(max-width:420px){header .notification-center-btn{min-width:36px;padding:6px}.notification-center-panel{padding:16px}}
+
+/* Cabeçalho mobile: evitar quebra do título e aperto dos botões */
+@media(max-width:420px){
+ header{gap:7px;padding:10px 9px}
+ header .headcopy{flex:1 1 auto;min-width:0;overflow:hidden}
+ header .headcopy h1{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 4px}
+ header .headcopy p{font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header .hamb,header #themeToggle,header .notification-center-btn{width:40px;min-width:40px;height:40px;padding:6px;flex:0 0 40px;display:flex;align-items:center;justify-content:center}
+ header #profileBtn{width:40px;min-width:40px;height:40px;padding:5px;flex:0 0 40px;justify-content:center;overflow:hidden}
+ header #profileNickname{display:none!important}
+ header #profileAvatar{width:28px!important;height:28px!important;flex:0 0 28px}
+}
+@media(min-width:421px) and (max-width:700px){
+ header{gap:8px;padding:10px}
+ header .headcopy{min-width:0;overflow:hidden}
+ header .headcopy h1{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header .headcopy p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header #profileBtn{max-width:118px;padding:7px}
+ header #profileNickname{max-width:62px!important}
+}
 </style>
 </head>
 <body>
@@ -592,7 +612,7 @@ header .notification-center-btn{position:relative;min-width:42px;justify-content
 <div id="authMsg" class="muted" style="margin-top:12px" role="status"></div>
 </section>
 <div id="app" class="hidden">
-<header><button class="headbtn hamb" id="menuToggle" aria-label="Abrir menu">☰</button><div class="headcopy"><h1>📺 Gestão de Clientes</h1><p id="syncStatus" style="margin-top:5px;color:#16845b">● Conectando...</p></div><button class="headbtn notification-center-btn" id="notificationCenterBtn" type="button" aria-label="Central de notificações" title="Central de notificações">🔔<span id="notificationCount" class="notification-count hidden">0</span></button><button class="headbtn" id="profileBtn" aria-label="Editar apelido" style="display:flex;align-items:center;gap:6px"><span id="profileAvatar" style="width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:#d6aa45;color:#172235;font-weight:800">U</span><span id="profileNickname" style="max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">Perfil</span></button><button class="headbtn" id="themeToggle" aria-label="Alternar tema">🌙</button></header>
+<header><button class="headbtn hamb" id="menuToggle" aria-label="Abrir menu">☰</button><div class="headcopy"><h1>📺 Gestão Nathan TV</h1><p id="syncStatus" style="margin-top:5px;color:#16845b">● Conectando...</p></div><button class="headbtn notification-center-btn" id="notificationCenterBtn" type="button" aria-label="Central de notificações" title="Central de notificações">🔔<span id="notificationCount" class="notification-count hidden">0</span></button><button class="headbtn" id="profileBtn" aria-label="Editar apelido" style="display:flex;align-items:center;gap:6px"><span id="profileAvatar" style="width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:#d6aa45;color:#172235;font-weight:800">U</span><span id="profileNickname" style="max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">Perfil</span></button><button class="headbtn" id="themeToggle" aria-label="Alternar tema">🌙</button></header>
 <main>
 <div class="layout"><div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div><nav id="tabs" class="tabs" aria-label="Seções">
 <div class="navlabel">Menu principal</div><button class="active" data-tab="resumo">⌂ &nbsp; Início</button><button data-tab="clientes">♙ &nbsp; Clientes</button><button data-tab="pagamentos">▤ &nbsp; Financeiro</button><button data-tab="vencimentos">◷ &nbsp; Vencimentos</button><div class="navlabel">Conta e segurança</div><button data-tab="meuPlano">★ &nbsp; Meu plano</button><button data-tab="minhaPix">▣ &nbsp; Minha chave Pix</button><button data-tab="backup">⛨ &nbsp; Backup e segurança</button>
