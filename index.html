@@ -211,6 +211,12 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .profile-menu-close{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--muted);font-size:25px;line-height:1}
 .profile-menu-identity{display:flex;align-items:center;gap:14px;margin:20px 0 13px;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--bg),var(--card))}
 .profile-menu-avatar{width:66px;height:66px;flex:0 0 66px;display:grid;place-items:center;border:3px solid color-mix(in srgb,var(--gold) 55%,var(--card));border-radius:50%;background-color:var(--gold);background-size:cover;background-position:center;color:#17130a;font-size:27px;font-weight:850;box-shadow:0 5px 18px #0002}
+.profile-menu-avatar-wrap{position:relative;width:66px;height:80px;flex:0 0 66px;display:flex;align-items:flex-end;justify-content:center}
+.profile-menu-avatar-wrap .profile-menu-avatar{position:relative;z-index:1}
+.profile-menu-crown{position:absolute;z-index:2;top:-2px;left:50%;transform:translateX(-50%);font-size:27px;line-height:1;filter:drop-shadow(0 0 5px #f5c542)}
+.profile-menu-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.profile-menu-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:#17130a;font-size:11px;font-weight:850}
+.profile-menu-badge.premium{background:transparent;color:var(--gold)}
 .profile-menu-identity-text{min-width:0;display:flex;flex-direction:column;gap:5px}
 .profile-menu-identity-text strong{font-size:17px;overflow-wrap:anywhere}
 .profile-menu-identity-text span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
@@ -1141,14 +1147,22 @@ function openProfileMenu(){
  const close=document.createElement('button');close.type='button';close.className='profile-menu-close';close.textContent='×';close.setAttribute('aria-label','Fechar perfil');close.onclick=()=>closeProfileMenu(backdrop);
  head.append(heading,close);
  const identity=document.createElement('div');identity.className='profile-menu-identity';
+ const avatarWrap=document.createElement('div');avatarWrap.className='profile-menu-avatar-wrap';
  const avatar=document.createElement('div');avatar.className='profile-menu-avatar';
  const saved=profileData.avatar||'';const name=(profileData.nickname||currentUser.displayName||currentUser.email?.split('@')[0]||'Usuário').trim();
  if(saved.startsWith('data:image/')){avatar.style.backgroundImage='url("'+saved+'")';avatar.textContent=''}else{avatar.textContent=saved||((name[0]||'U').toUpperCase())}
+ avatarWrap.append(avatar);
+ const premiumActive=isPremium();
+ if(premiumActive){const crown=document.createElement('span');crown.className='profile-menu-crown';crown.textContent='👑';crown.setAttribute('aria-label','Conta Premium');avatarWrap.append(crown)}
  const identityText=document.createElement('div');identityText.className='profile-menu-identity-text';
  const userName=document.createElement('strong');userName.textContent=name;
  const email=document.createElement('span');email.textContent=currentUser.email||'E-mail não disponível';
- identityText.append(userName,email);identity.append(avatar,identityText);
- const intro=document.createElement('p');intro.className='profile-menu-intro';intro.textContent='Atualize suas informações e mantenha sua conta protegida.';
+ identityText.append(userName,email);
+ const badges=document.createElement('div');badges.className='profile-menu-badges';
+ if(isAdminPremium){const adminBadge=document.createElement('span');adminBadge.className='profile-menu-badge';adminBadge.textContent='♛ Administrador';badges.append(adminBadge)}
+ if(premiumActive){const premiumBadge=document.createElement('span');premiumBadge.className='profile-menu-badge premium';premiumBadge.textContent='👑 Premium';badges.append(premiumBadge)}
+ if(badges.childElementCount)identityText.append(badges);
+ identity.append(avatarWrap,identityText);
  const actions=document.createElement('div');actions.className='profile-menu-actions';
  const makeAction=(symbol,label,detail,handler)=>{
   const button=document.createElement('button');button.type='button';button.className='profile-menu-action';
@@ -1173,7 +1187,7 @@ function openProfileMenu(){
  const footer=document.createElement('div');footer.className='profile-menu-footer';
  const closeButton=document.createElement('button');closeButton.type='button';closeButton.className='profile-menu-done';closeButton.textContent='Voltar ao aplicativo';closeButton.onclick=()=>closeProfileMenu(backdrop);
  footer.append(closeButton);
- panel.append(head,identity,intro,actions,footer);backdrop.append(panel);
+ panel.append(head,identity,actions,footer);backdrop.append(panel);
  backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeProfileMenu(backdrop)});
  document.addEventListener('keydown',function escProfile(event){if(event.key==='Escape'&&backdrop.isConnected){closeProfileMenu(backdrop);document.removeEventListener('keydown',escProfile)}});
  document.body.append(backdrop);close.focus();
