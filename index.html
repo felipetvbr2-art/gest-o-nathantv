@@ -1145,36 +1145,9 @@ async function persist(){
     for(const item of stale)batch.delete(item.ref);
     setStatus('Enviando clientes e financeiro em uma única operação...');
     syncStage='gravação conjunta de clientes, pagamentos e custos';
-    try{
-      await batch.commit();
-    }catch(batchError){
-      if(batchError?.code!=='permission-denied')throw batchError;
-      console.warn('O lote conjunto foi recusado. Identificando a gravação específica sem excluir registros:',batchError);
-      setStatus('Identificando qual gravação o Firebase está bloqueando...');
-      for(const client of db.clients){
-        syncStage='gravação individual do cliente '+client.id;
-        await setDoc(doc(target,client.id),client);
-      }
-      for(const group of financialPlan.checks){
-        for(const item of group.prepared){
-          syncStage='gravação individual de '+group.name+' — '+item.id;
-          await setDoc(doc(group.target,item.id),item.data);
-        }
-      }
-      syncStage='gravação individual do documento principal';
-      await setDoc(cloudRef,principalData);
-      for(const item of stale){
-        syncStage='remoção de cliente antigo — '+item.id;
-        const cleanup=writeBatch(store);cleanup.delete(item.ref);await cleanup.commit();
-      }
-      for(const group of financialPlan.checks){
-        for(const item of group.stale){
-          syncStage='remoção de registro antigo de '+group.name+' — '+item.id;
-          const cleanup=writeBatch(store);cleanup.delete(item.ref);await cleanup.commit();
-        }
-      }
-      console.info('A sincronização individual terminou após a recusa do lote conjunto.');
-    }
+    syncStage='gravação conjunta de clientes, pagamentos e custos';
+    setStatus('Enviando clientes e financeiro em uma única operação...');
+    await batch.commit();
     setStatus('Dados enviados. Conferindo pagamentos e custos...');
     syncStage='conferência de pagamentos e custos';
     try{
