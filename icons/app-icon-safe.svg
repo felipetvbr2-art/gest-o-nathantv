@@ -14,6 +14,7 @@
 <path d="M185 328c0-47 30-72 71-72s71 25 71 72v15H185zM105 335c0-37 20-58 53-58 15 0 27 4 37 13-16 18-24 43-24 70h-66zM341 290c10-9 22-13 37-13 33 0 53 21 53 58v25h-66c0-27-8-52-24-70z" fill="url(#g)"/>
 <path d="M82 332c50 83 290 105 350-3" fill="none" stroke="url(#g)" stroke-width="19" stroke-linecap="round"/>
 <path d="M360 82c0-29 23-52 52-52 22 0 41 14 48 34 24 2 42 21 42 45 0 25-20 45-45 45h-76c-25 0-45-20-45-45 0-13 9-24 24-27z" fill="#111" stroke="url(#g)" stroke-width="12" transform="translate(65 25) scale(.72)"/>
-<path d="M400 90v58m0-58-18 18m18-18 18 18m39 40V90m0 58-18-18m18 18 18-18" fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(100 20) scale(.78)"/>
+<path d="M400 92v48m0-48-16 16m16-16 16 16" fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 166v58m0 0-16-16m16 16 16-16" fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>
