@@ -1145,7 +1145,6 @@ async function persist(){
     for(const item of stale)batch.delete(item.ref);
     setStatus('Enviando clientes e financeiro em uma única operação...');
     syncStage='gravação conjunta de clientes, pagamentos e custos';
-    syncStage='gravação conjunta de clientes, pagamentos e custos';
     setStatus('Enviando clientes e financeiro em uma única operação...');
     await batch.commit();
     setStatus('Dados enviados. Conferindo pagamentos e custos...');
